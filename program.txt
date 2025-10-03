@@ -1,0 +1,134 @@
+int n
+int q
+read n
+read q
+vec v
+int i
+i = ( 0 )
+int a
+loop1:
+    read a
+    add v a
+    i = ( i + 1 )
+ifint i != n {
+    goto loop1
+}
+
+vec tree
+i = ( 0 )
+loop2:
+    add tree 2000000000
+    i = ( i + 1 )
+int thing
+thing = ( n * 4 )
+ifint i != thing {
+    goto loop2
+}
+
+i = ( 0 )
+
+loop3:
+    int pos
+    pos = ( i + n )
+    int setval
+    setval = ( v i )
+    set tree pos setval
+    pos = ( pos / 2 )
+    loop4:
+        int left
+        int right
+        int tti
+        tti = ( pos * 2 )
+        left = ( tree tti )
+        int ttir
+        ttir = ( pos * 2 )
+        ttir = ( ttir + 1 )
+        right = ( tree ttir )
+        set tree pos left
+        ifint left > right {
+            set tree pos right
+        }
+        pos = ( pos / 2 )
+    ifint pos != 0 {
+        goto loop4
+    }
+
+    i = ( i + 1 )
+ifint i != n {
+    goto loop3
+}
+i = ( 0 )
+char c
+int a
+int b
+int ift
+int other
+int iftt
+int minval
+mainloop:
+    read c
+    read a
+    read b
+    a = ( a - 1 )
+
+    ifchar c == Q {
+       minval = ( 2000000000 )
+       a = ( a + n )
+       b = ( b + n )
+       left = ( a )
+       right = ( b )
+       qloop:
+          ift = ( left % 2 )
+          iftt = ( right % 2 )
+          ifint ift == 1 {
+            other = ( tree left )
+            ifint minval > other {
+                minval = ( other )
+            }
+            left = ( left + 1 )
+          }
+          ifint iftt == 1 {
+
+            right = ( right - 1 )
+
+            other = ( tree right )
+
+            ifint minval > other {
+                minval = ( other )
+            }
+          }
+          right = ( right / 2 )
+          left = ( left / 2 )
+
+       ifint right > left {
+         goto qloop
+       }
+       print minval
+       newline
+    }
+    ifchar c == U {
+
+        pos = ( a + n )
+        setval = ( b )
+        set tree pos setval
+        pos = ( pos / 2 )
+        loop5:
+            tti = ( pos * 2 )
+            left = ( tree tti )
+            ttir = ( pos * 2 )
+            ttir = ( ttir + 1 )
+            right = ( tree ttir )
+            set tree pos left
+            ifint left > right {
+                set tree pos right
+            }
+            pos = ( pos / 2 )
+        ifint pos != 0 {
+            goto loop5
+        }
+
+    }
+    i = ( i + 1 )
+ifint i != q {
+    goto mainloop
+}
